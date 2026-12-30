@@ -1,0 +1,265 @@
+<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Queen Store — Administration</title><link rel="stylesheet" href="../assets/style.css"><style>
+.admin-wrap{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 114px);background:#f7f9f5}.side{background:#172018;color:#fff;padding:25px 18px}.side h3{font:800 13px Manrope;letter-spacing:.12em;margin:0 0 30px}.side a,.side button{display:block;padding:12px;border-radius:7px;color:#c0c9bb;font-size:11px;margin:4px 0;background:none;border:0;text-align:left;width:100%;cursor:pointer}.side a.active,.side a:hover,.side button:hover{background:#2b3929;color:#c0e58f}.admin-main{padding:30px;min-width:0}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.admin-top h1{font:800 26px Manrope;margin:0}.admin-top p{color:#899386;font-size:11px;margin:6px 0}.admin-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.admin-card,.admin-panel,.loginbox{background:#fff;border:1px solid #e9eee5;border-radius:10px;padding:17px}.admin-card small{color:#899386;font-size:9px}.admin-card b{display:block;font:800 23px Manrope;margin-top:10px}.admin-panel{margin-top:18px}.admin-panel h3{font:700 14px Manrope}.admin-table{width:100%;border-collapse:collapse;font-size:10px}.admin-table th,.admin-table td{text-align:left;padding:12px 8px;border-bottom:1px solid #edf0e9}.admin-table th{color:#8a9387}.status{background:#f2f6e9;color:#6d8b48;padding:5px 8px;border-radius:20px}.admin-note{color:#899386;font-size:10px;line-height:1.8;margin-top:15px}.loginbox{max-width:420px;margin:60px auto}.loginbox label,.product-form label{display:grid;gap:6px;font-size:11px;margin:12px 0}.loginbox input,.product-form input,.product-form select,.product-form textarea{padding:11px;border:1px solid #e3e9df;border-radius:6px;width:100%;font:inherit}.product-form{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.product-form .wide{grid-column:1/-1}.product-form .check{display:flex;align-items:center;gap:8px}.product-form .check input{width:auto}.table-wrap{overflow:auto}.admin-table button{border:0;background:#eef4e7;border-radius:5px;padding:6px 8px;cursor:pointer;margin:2px}.hidden{display:none!important}.notice{font-size:12px;line-height:1.7;margin:12px 0;color:#617054}.danger{color:#a33}@media(max-width:760px){.admin-wrap{grid-template-columns:1fr}.side{display:flex;gap:6px;overflow:auto;padding:12px}.side h3{display:none}.side a,.side button{white-space:nowrap;width:auto}.admin-main{padding:18px}.admin-cards{grid-template-columns:1fr 1fr}.product-form{grid-template-columns:1fr}.product-form .wide{grid-column:auto}}
+
+/* QUEEN STORE ADMIN — BLACK & GOLD LUXURY */
+:root{--q-gold:#d8b15d;--q-gold-light:#f0d995;--q-black:#090909;--q-panel:#141414;--q-line:#302718;--q-text:#f4efe4;--q-muted:#aaa08e}
+html{scroll-behavior:smooth}
+body{background:#090909!important;color:var(--q-text)!important}
+.topline{background:#050505!important;color:#d8b15d!important;border-bottom:1px solid #3a2d19;letter-spacing:.2em}
+.admin-wrap{background:#0b0b0b!important;min-height:calc(100vh - 34px)!important}
+.side{background:linear-gradient(180deg,#111 0%,#080808 100%)!important;border-right:1px solid #392c18;padding:25px 17px!important}
+.side h3{display:flex;align-items:center;gap:10px;color:#e6c778!important;font-size:11px!important;letter-spacing:.14em!important}
+.admin-brand-logo{width:48px;height:48px;object-fit:contain;background:#050505;border:1px solid #59421d;border-radius:50%;padding:2px;box-shadow:0 0 22px #c99b3b22}
+.side a,.side button{color:#bdb3a2!important;border:1px solid transparent!important;transition:.22s ease}
+.side a.active,.side a:hover,.side button:hover{background:linear-gradient(110deg,#2b2112,#17130d)!important;color:#f0d58e!important;border-color:#60491f!important}
+.admin-main{background:radial-gradient(ellipse at 85% 0%,#211a0e 0%,transparent 33%),#0b0b0b!important}
+.admin-top h1{color:#f1dfb6!important;letter-spacing:-.04em}
+.admin-top p,.admin-note{color:#a79b86!important}
+.status{background:#251d10!important;color:#e2bf69!important;border:1px solid #5a451e!important;border-radius:99px!important}
+.admin-card,.admin-panel,.loginbox{background:linear-gradient(145deg,#191919,#111)!important;border:1px solid #382d1c!important;border-radius:13px!important;box-shadow:0 14px 38px #0008}
+.admin-card{position:relative;overflow:hidden}
+.admin-card:after{content:"";position:absolute;width:95px;height:95px;right:-35px;top:-38px;border:1px solid #b98b3c33;border-radius:50%}
+.admin-card small{color:#b5a88f!important;letter-spacing:.08em;text-transform:uppercase}
+.admin-card b{color:#e5c475!important;font-size:27px!important}
+.admin-panel h3{color:#e9d39d!important;font-size:14px!important;letter-spacing:.01em}
+.admin-table{color:#eee6d8!important}
+.admin-table th{color:#d2b36b!important;border-bottom:1px solid #594323!important;font-size:9px!important;letter-spacing:.09em;text-transform:uppercase}
+.admin-table td{border-bottom:1px solid #2c261c!important;color:#ddd4c4!important}
+.admin-table tr:hover td{background:#ffffff06}
+.admin-table button{background:#2b2112!important;color:#e8c875!important;border:1px solid #5c4520!important}
+.admin-table button:hover{background:#4a3718!important}
+.status{padding:6px 10px!important}
+.loginbox{max-width:440px!important;margin:55px auto!important;padding:32px!important;text-align:left}
+.admin-login-logo{display:block;width:145px;height:145px;object-fit:contain;background:#050505;border:1px solid #6b5124;border-radius:20px;padding:4px;margin:0 auto 20px;box-shadow:0 18px 48px #0009,0 0 28px #d5a84a19}
+.loginbox h1{color:#f0d48d!important;text-align:center!important;letter-spacing:-.04em}
+.loginbox .notice{color:#b9ad98!important}
+.loginbox label,.product-form label{color:#d8cdb9!important}
+.loginbox input,.product-form input,.product-form select,.product-form textarea{background:#0b0b0b!important;color:#f6efdf!important;border:1px solid #49391e!important;border-radius:8px!important;outline:none}
+.loginbox input:focus,.product-form input:focus,.product-form select:focus,.product-form textarea:focus{border-color:#d1a94f!important;box-shadow:0 0 0 3px #d1a94f20!important}
+.product-form select option{background:#111;color:#fff}
+.product-form .check{color:#d7c9ae!important}
+.btn{background:linear-gradient(135deg,#f1d58c,#b88935)!important;color:#171109!important;border:1px solid #f2d995!important;border-radius:8px!important;font-weight:800!important;box-shadow:0 9px 25px #b98b3b26!important}
+.btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.simple-link{color:#e3c477!important;border-color:#80612b!important}
+.notice{color:#c8bda8!important}
+.danger{color:#ff9d8f!important}
+@media(max-width:760px){
+ .side{border-right:0;border-bottom:1px solid #392c18!important}
+ .side h3{display:none!important}
+ .admin-main{padding:16px!important}
+ .admin-top{align-items:flex-start;flex-wrap:wrap}
+ .admin-top h1{font-size:22px!important}
+ .loginbox{margin:24px 14px!important;padding:24px!important}
+ .admin-login-logo{width:120px;height:120px}
+}
+
+
+/* Product management cards — storefront-inspired */
+.admin-catalog-panel{padding:24px!important}.admin-catalog-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+.admin-catalog-head h3{font-size:22px!important;margin:7px 0 5px!important;color:#f0d58e!important}.admin-catalog-head p{margin:0;color:#a99c86;font-size:11px}
+.admin-eyebrow{font-size:8px;letter-spacing:.2em;color:#c6a253;font-weight:800}.admin-count{border:1px solid #60491f;background:#211a10;color:#e7c978;border-radius:30px;padding:8px 12px;font-size:10px;white-space:nowrap}
+.admin-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.admin-product-card{min-width:0;overflow:hidden;border:1px solid #382d1c;border-radius:12px;background:linear-gradient(155deg,#1b1b1b,#101010);transition:transform .22s,border-color .22s,box-shadow .22s}
+.admin-product-card:hover{transform:translateY(-4px);border-color:#8a692e;box-shadow:0 16px 35px #0008}
+.admin-product-photo{height:190px;background:radial-gradient(circle at 50% 40%,#332819,#17130e 60%,#0c0b09);position:relative;display:grid;place-items:center;overflow:hidden}
+.admin-product-photo img{width:100%;height:100%;object-fit:contain;padding:13px;display:block}.admin-no-photo{font-size:40px;color:#a37d37;opacity:.8}
+.admin-product-status{position:absolute;left:10px;top:10px;padding:6px 9px;border-radius:30px;background:#17130de8;border:1px solid #6b5126;color:#edcf81;font-size:8px;letter-spacing:.06em}
+.admin-product-featured{position:absolute;right:10px;top:10px;color:#f3d88e;background:#17130de8;border:1px solid #6b5126;border-radius:30px;padding:6px 8px;font-size:8px}
+.admin-product-info{padding:14px}.admin-product-brand{font-size:8px;color:#c6a253;letter-spacing:.15em;text-transform:uppercase}
+.admin-product-info h4{font-size:14px;color:#f3ead8;margin:7px 0 5px;line-height:1.4}.admin-product-spec{font-size:9px;color:#a79b86;min-height:14px}
+.admin-product-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #332817;margin-top:13px;padding-top:12px;gap:8px}
+.admin-product-price{font-size:16px;font-weight:800;color:#f0d58e}.admin-product-stock{font-size:9px;color:#bdb19d;margin-top:4px}
+.admin-product-actions{display:flex;gap:6px;margin-top:13px}.admin-product-actions button{flex:1;border:1px solid #5c4520;border-radius:6px;background:#2b2112;color:#e8c875;padding:9px 6px;font-size:9px;cursor:pointer}
+.admin-product-actions button:hover{background:#4a3718}.admin-product-actions button[data-delete]{border-color:#63332d;background:#251411;color:#e8a49a}
+.admin-products-loading,.admin-products-empty{grid-column:1/-1;text-align:center;padding:45px 15px;color:#b8aa92;border:1px dashed #594323;border-radius:10px;font-size:11px}
+@media(max-width:1000px){.admin-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.admin-catalog-panel{padding:15px!important}.admin-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.admin-product-photo{height:140px}.admin-product-info{padding:10px}.admin-product-info h4{font-size:11px}.admin-product-price{font-size:13px}.admin-product-actions{gap:4px}.admin-product-actions button{font-size:8px;padding:8px 3px}.admin-catalog-head h3{font-size:18px!important}}
+
+
+/* ORDER MANAGEMENT + MONTHLY REVENUE */
+.admin-cards{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))!important}
+.admin-revenue-card{border-color:#80652f!important;background:linear-gradient(145deg,#1b1710,#111)!important}
+.admin-revenue-card b{color:#e8c777!important;font-size:clamp(19px,2vw,25px)!important}
+.admin-revenue-card em{display:block;color:#a99a7b;font-size:9px;font-style:normal;margin-top:7px}
+#orders .table-wrap{border:1px solid #302718;border-radius:10px}
+#orders .admin-table{min-width:850px;color:#eee7d8}
+#orders .admin-table th{color:#c9b98f;background:#17130e}
+#orders .admin-table td{border-color:#302718;vertical-align:middle}
+.order-status{display:inline-block;white-space:nowrap;padding:6px 9px;border:1px solid #554323;border-radius:20px;background:#211b10;color:#e8c777;font-size:10px}
+.status-delivered{background:#102117;color:#9bddad;border-color:#285338}
+.status-cancelled{background:#281313;color:#f0a2a2;border-color:#613232}
+.order-actions{white-space:nowrap;min-width:150px}
+.order-actions button{font:700 10px Manrope;padding:8px 10px!important;border-radius:6px!important}
+.order-confirm-btn{background:#d8b15d!important;color:#100d08!important}
+.order-delete-btn{background:#321818!important;color:#ffb4aa!important;border:1px solid #71352e!important}
+.order-actions button:disabled{opacity:.5;cursor:wait}
+</style><link rel="stylesheet" href="../assets/premium.css"></head><body><div class="topline">QUEEN STORE · ESPACE ADMINISTRATION</div>
+<section id="loginView" class="loginbox"><img class="admin-login-logo" src="../assets/queen-store-logo.webp" alt="Queen Store"><h1 style="font:800 24px Manrope">Connexion Admin</h1><p class="notice">Connectez-vous avec le compte Queen Store autorisé.</p><form id="loginForm"><label>Email<input name="email" type="email" required autocomplete="username"></label><label>Mot de passe<input name="password" type="password" required autocomplete="current-password"></label><button class="btn" type="submit">Se connecter</button></form><p id="loginMessage" class="notice" role="status"></p><a href="../index.html" class="simple-link">← Retour à la boutique</a></section>
+<div id="adminView" class="admin-wrap hidden"><aside class="side"><h3><img class="admin-brand-logo" src="../assets/queen-store-logo.webp" alt=""> <span>QUEEN STORE<br>ADMINISTRATION</span></h3><a class="active" href="#overview">Vue d'ensemble</a><a href="#products">Produits</a><a href="#orders">Commandes</a><a href="#customers">Clients</a><a href="../index.html">Voir la boutique ↗</a><button id="logoutBtn">Déconnexion</button></aside><main class="admin-main"><div class="admin-top"><div><h1>Vue d'ensemble</h1><p id="adminWelcome">Espace de gestion connecté.</p></div><span class="status">Supabase connecté</span></div><div class="admin-cards" id="overview"><div class="admin-card"><small>Commandes</small><b id="ordersCount">—</b></div><div class="admin-card"><small>Produits publiés</small><b id="productsCount">—</b></div><div class="admin-card"><small>Clients</small><b id="customersCount">—</b></div><div class="admin-card"><small>Messages</small><b id="messagesCount">—</b></div><div class="admin-card admin-revenue-card"><small>CA encaissé ce mois</small><b id="monthlyRevenue">0 DT</b><em>Commandes livrées uniquement</em></div><div class="admin-card"><small>Commandes en attente</small><b id="pendingOrders">0</b></div></div>
+<section class="admin-panel" id="products"><h3>Ajouter un produit</h3><form id="productForm" class="product-form"><label>Nom *<input name="name" required></label><label>Marque<select name="brand_id" id="brandSelect" required></select></label><label>Catégorie<select name="category_id" id="categorySelect"></select></label><label>Prix (DT) *<input name="price" type="number" min="0" step="0.001" required></label><label>État<select name="condition"><option value="excellent">Excellent</option><option value="very_good">Très bon</option><option value="good">Bon</option><option value="acceptable">Acceptable</option></select></label><label>Stockage (GB)<input name="storage_gb" type="number" min="0" step="1"></label><label>Couleur<input name="color"></label><label>Stock *<input name="stock_quantity" type="number" min="0" step="1" value="0" required></label><label class="wide">Images du produit<input name="product_images" type="file" accept="image/*" multiple><small class="admin-note">Choisissez des photos depuis votre appareil. Sur téléphone, le sélecteur peut proposer appareil photo ou galerie.</small></label><label class="wide">Description<textarea name="description" rows="2"></textarea></label><label class="check"><input type="checkbox" name="is_published" checked> Publier</label><label class="check"><input type="checkbox" name="is_featured"> À la une</label><div class="wide"><button class="btn" type="submit">Enregistrer le produit</button><span id="productMessage" class="notice"></span></div></form></section>
+<section class="admin-panel admin-catalog-panel"><div class="admin-catalog-head"><div><span class="admin-eyebrow">INVENTAIRE QUEEN STORE</span><h3>Gestion des produits</h3><p>Les produits s’affichent comme dans la boutique.</p></div><span id="adminProductCount" class="admin-count">0 produit</span></div><div id="adminProductGrid" class="admin-product-grid"><div class="admin-products-loading">Chargement des produits…</div></div></section>
+<section class="admin-panel" id="orders"><h3>Commandes récentes</h3><div class="table-wrap"><table class="admin-table"><thead><tr><th>N°</th><th>Client</th><th>Téléphone</th><th>Date</th><th>Total</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="orderRows"><tr><td colspan="6">Chargement…</td></tr></tbody></table></div><p class="admin-note">Confirmez les commandes après vérification. Le chiffre d’affaires mensuel additionne uniquement les commandes au statut « livré ».</p></section>
+<section class="admin-panel" id="customers"><h3>Clients les plus fidèles</h3><p class="admin-note">Classement automatique selon le nombre total de commandes par numéro de téléphone.</p><div class="table-wrap"><table class="admin-table"><thead><tr><th>Rang</th><th>Nom du client</th><th>Téléphone</th><th>Commandes</th></tr></thead><tbody id="customerRows"><tr><td colspan="4">Chargement…</td></tr></tbody></table></div></section><p id="adminError" class="notice danger" role="status"></p></main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/supabase-config.js"></script><script>
+const sb=window.queenSupabase,el=id=>document.getElementById(id),money=n=>Number(n||0).toLocaleString('fr-FR')+' DT',date=s=>s?new Date(s).toLocaleDateString('fr-FR'):'—',esc=s=>String(s??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));let currentUser=null, editingProductId=null;
+function msg(id,text,isError=false){el(id).textContent=text;el(id).classList.toggle('danger',isError)}
+async function showAdmin(user){const {data:profile,error}=await sb.from('profiles').select('role,full_name').eq('id',user.id).single();if(error||profile?.role!=='admin'){await sb.auth.signOut();msg('loginMessage','Ce compte ne possède pas les droits administrateur.',true);return}currentUser=user;el('loginView').classList.add('hidden');el('adminView').classList.remove('hidden');el('adminWelcome').textContent='Connecté : '+(profile.full_name||user.email);await loadDashboard()}
+function buildClientRanking(orders){
+ const clients=new Map();
+ (orders||[]).forEach(order=>{
+  const phone=String(order.customer_phone||'').replace(/[^0-9+]/g,'');
+  if(!phone)return;
+  const key=phone.replace(/^\+?216/,'').replace(/^0+/,'')||phone;
+  const existing=clients.get(key);
+  if(existing){existing.count+=1;if(new Date(order.created_at||0)>new Date(existing.lastOrder||0)){existing.name=order.customer_name||existing.name;existing.phone=order.customer_phone;existing.lastOrder=order.created_at;}}
+  else clients.set(key,{name:order.customer_name||'—',phone:order.customer_phone,count:1,lastOrder:order.created_at});
+ });
+ return [...clients.values()].sort((a,b)=>b.count-a.count||new Date(b.lastOrder||0)-new Date(a.lastOrder||0));
+}
+async function loadDashboard(){msg('adminError','');const tasks=await Promise.all([sb.from('orders').select('id,order_number,customer_name,customer_phone,total,status,created_at').order('created_at',{ascending:false}),sb.from('products').select('id,name,slug,price,stock_quantity,is_published,is_featured,condition,brand_id,category_id,image_urls,storage_gb,color,description'),sb.from('profiles').select('id,full_name,phone,role'),sb.from('messages').select('id',{count:'exact',head:true}),sb.from('brands').select('id,name,slug,is_active'),sb.from('categories').select('id,name,slug,is_active')]);const [orders,products,profiles,messages,brands,categories]=tasks;if(orders.error||products.error||profiles.error){msg('adminError',[orders.error,products.error,profiles.error].filter(Boolean).map(x=>x.message).join(' · '),true);return}el('ordersCount').textContent=orders.data.length;const now=new Date(),monthStart=new Date(now.getFullYear(),now.getMonth(),1);const deliveredThisMonth=orders.data.filter(o=>o.status==='delivered'&&new Date(o.created_at)>=monthStart&&new Date(o.created_at)<=now);el('monthlyRevenue').textContent=money(deliveredThisMonth.reduce((sum,o)=>sum+Number(o.total||0),0));el('pendingOrders').textContent=orders.data.filter(o=>o.status==='pending').length;el('productsCount').textContent=products.data.filter(x=>x.is_published).length;const rankedClients=buildClientRanking(orders.data);el('customersCount').textContent=rankedClients.length;el('messagesCount').textContent=messages.count??'—';window.qsBrands=brands.data||[];window.qsCategories=categories.data||[];el('brandSelect').innerHTML=window.qsBrands.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');el('categorySelect').innerHTML='<option value="">Sans catégorie</option>'+window.qsCategories.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');const productGrid=el('adminProductGrid');el('adminProductCount').textContent=products.data.length+' produit(s)';productGrid.innerHTML=products.data.map(p=>{const b=window.qsBrands.find(x=>x.id===p.brand_id);const img=Array.isArray(p.image_urls)?p.image_urls.find(u=>/^https?:\/\//i.test(u)):null;const condition=({excellent:'Excellent',very_good:'Très bon',good:'Bon',acceptable:'Correct'}[p.condition]||'Smartphone');const spec=[p.storage_gb?p.storage_gb+' GB':null,p.color||null].filter(Boolean).join(' · ');return `<article class="admin-product-card"><div class="admin-product-photo">${img?`<img class="admin-product-image" src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" decoding="async">`:'<span class="admin-no-photo">♢</span>'}<span class="admin-product-status">${p.is_published?'EN LIGNE':'MASQUÉ'}</span>${p.is_featured?'<span class="admin-product-featured">À LA UNE</span>':''}</div><div class="admin-product-info"><span class="admin-product-brand">${esc(b?.name||'Marque non définie')}</span><h4>${esc(p.name)}</h4><div class="admin-product-spec">${esc(spec||condition)}</div><div class="admin-product-bottom"><div><div class="admin-product-price">${money(p.price)}</div><div class="admin-product-stock">Stock : ${Number(p.stock_quantity||0)}</div></div><span class="admin-product-spec">${esc(condition)}</span></div><div class="admin-product-actions"><button data-edit="${p.id}">Modifier</button><button data-delete="${p.id}">Supprimer</button></div></div></article>`}).join('')||'<div class="admin-products-empty">Aucun produit pour le moment.</div>';el('orderRows').innerHTML=orders.data.slice(0,50).map(o=>`<tr><td>#${esc(o.order_number)}</td><td>${esc(o.customer_name)}</td><td>${esc(o.customer_phone)}</td><td>${date(o.created_at)}</td><td>${money(o.total)}</td><td><span class="order-status status-${esc(o.status)}">${esc(({pending:'En attente',confirmed:'Confirmée',processing:'En préparation',shipped:'Expédiée',delivered:'Livrée',cancelled:'Annulée'}[o.status]||o.status))}</span></td><td class="order-actions">${o.status==='pending'?`<button class="order-confirm-btn" data-order-confirm="${o.id}">Confirmer</button>`:''}<button class="order-delete-btn" data-order-delete="${o.id}">Supprimer</button></td></tr>`).join('')||'<tr><td colspan="7">Aucune commande.</td></tr>';el('customerRows').innerHTML=rankedClients.map((c,i)=>`<tr><td><strong>${i+1}</strong>${i===0?' 🏆':''}</td><td>${esc(c.name||'—')}</td><td>${esc(c.phone)}</td><td><strong>${c.count}</strong></td></tr>`).join('')||'<tr><td colspan="4">Aucun client pour le moment.</td></tr>';window.qsProductData=products.data}
+el('loginForm').addEventListener('submit',async e=>{e.preventDefault();const button=e.target.querySelector('button[type="submit"]');if(!sb){msg('loginMessage','Supabase indisponible. Vérifiez votre connexion Internet puis rechargez la page.',true);return}const f=new FormData(e.target);msg('loginMessage','Connexion en cours…');button.disabled=true;try{const {data,error}=await sb.auth.signInWithPassword({email:String(f.get('email')||'').trim(),password:String(f.get('password')||'')});if(error)throw error;if(!data?.user)throw new Error('Connexion non confirmée par Supabase.');await showAdmin(data.user)}catch(err){console.error('[Queen Store Admin login]',err);msg('loginMessage','Échec de connexion : '+(err?.message||'Erreur inconnue'),true)}finally{button.disabled=false}});
+el('logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
+
+el('productForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const form=e.target, f=new FormData(form), name=String(f.get('name')||'').trim();
+ const files=Array.from(form.elements.product_images.files||[]);
+ const existing=(window.qsProductData||[]).find(p=>p.id===editingProductId);
+ const slug=existing?.slug || (name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Math.random().toString(36).slice(2,6));
+ msg('productMessage',editingProductId?'Mise à jour en cours…':'Enregistrement…');
+ const imageUrls=[];
+ for(const file of files){
+  if(!file.type.startsWith('image/')){msg('productMessage','Veuillez sélectionner uniquement des images.',true);return}
+  if(file.size>8*1024*1024){msg('productMessage','Chaque image doit faire 8 Mo maximum.',true);return}
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'-');
+  const storagePath='products/'+crypto.randomUUID()+'-'+safeName;
+  const {error:uploadError}=await sb.storage.from('product-images').upload(storagePath,file,{upsert:false,contentType:file.type});
+  if(uploadError){msg('productMessage','Erreur upload image : '+uploadError.message+'. Vérifiez le bucket product-images et ses policies.',true);return}
+  const {data:publicData}=sb.storage.from('product-images').getPublicUrl(storagePath);
+  imageUrls.push(publicData.publicUrl);
+ }
+ const payload={
+  name,slug,brand_id:f.get('brand_id'),category_id:f.get('category_id')||null,
+  price:Number(f.get('price')),condition:f.get('condition'),
+  storage_gb:f.get('storage_gb')?Number(f.get('storage_gb')):null,
+  color:f.get('color')||null,stock_quantity:Number(f.get('stock_quantity')),
+  image_urls:imageUrls.length?imageUrls:(existing?.image_urls||[]),
+  description:f.get('description')||null,
+  is_published:f.has('is_published'),is_featured:f.has('is_featured')
+ };
+ try{
+  let result;
+  if(editingProductId){
+   result=await sb.from('products').update(payload).eq('id',editingProductId).select('id').maybeSingle();
+   if(result.error)throw result.error;
+   if(!result.data)throw new Error('Aucun produit modifié. Vérifiez les permissions UPDATE (RLS) et votre session admin.');
+   msg('productMessage','Produit modifié avec succès.');
+  }else{
+   result=await sb.from('products').insert(payload).select('id').maybeSingle();
+   if(result.error)throw result.error;
+   msg('productMessage','Produit ajouté avec succès.');
+  }
+  editingProductId=null;
+  form.reset();
+  form.elements.stock_quantity.value=0;
+  form.elements.is_published.checked=true;
+  form.querySelector('button[type="submit"]').textContent='Enregistrer le produit';
+  const cancel=form.querySelector('[data-cancel-edit]');
+  if(cancel)cancel.remove();
+  await loadDashboard();
+ }catch(err){
+  console.error('[Queen Store product save]',err);
+  msg('productMessage','Action impossible : '+(err?.message||'Erreur inconnue'),true);
+ }
+});
+
+document.addEventListener('click',async e=>{
+ const editProduct=e.target.closest('button[data-edit]');
+ const deleteProduct=e.target.closest('button[data-delete]');
+ if(editProduct){
+  e.preventDefault();e.stopPropagation();
+  const product=(window.qsProductData||[]).find(p=>p.id===editProduct.dataset.edit);
+  if(!product){msg('productMessage','Produit introuvable. Actualisez la page.',true);return}
+  const form=el('productForm');
+  editingProductId=product.id;
+  form.elements.name.value=product.name||'';
+  form.elements.brand_id.value=product.brand_id||'';
+  form.elements.category_id.value=product.category_id||'';
+  form.elements.price.value=product.price??'';
+  form.elements.condition.value=product.condition||'excellent';
+  form.elements.storage_gb.value=product.storage_gb??'';
+  form.elements.color.value=product.color||'';
+  form.elements.stock_quantity.value=product.stock_quantity??0;
+  form.elements.description.value=product.description||'';
+  form.elements.is_published.checked=!!product.is_published;
+  form.elements.is_featured.checked=!!product.is_featured;
+  form.elements.product_images.value='';
+  form.querySelector('button[type="submit"]').textContent='Enregistrer les modifications';
+  if(!form.querySelector('[data-cancel-edit]')){
+   const cancel=document.createElement('button');
+   cancel.type='button';cancel.className='btn';cancel.dataset.cancelEdit='1';
+   cancel.textContent='Annuler la modification';
+   cancel.addEventListener('click',()=>{
+    editingProductId=null;form.reset();form.elements.stock_quantity.value=0;
+    form.elements.is_published.checked=true;
+    form.querySelector('button[type="submit"]').textContent='Enregistrer le produit';
+    cancel.remove();msg('productMessage','Modification annulée.');
+   });
+   form.querySelector('button[type="submit"]').after(cancel);
+  }
+  msg('productMessage','Modification du produit : '+(product.name||''));
+  form.scrollIntoView({behavior:'smooth',block:'center'});
+  return;
+ }
+ if(deleteProduct){
+  e.preventDefault();e.stopPropagation();
+  const id=deleteProduct.dataset.delete;
+  const product=(window.qsProductData||[]).find(p=>p.id===id);
+  if(!window.confirm('Supprimer définitivement le produit « '+(product?.name||'')+' » ?'))return;
+  deleteProduct.disabled=true;deleteProduct.textContent='Suppression…';
+  try{
+   const {data,error}=await sb.from('products').delete().eq('id',id).select('id').maybeSingle();
+   if(error)throw error;
+   if(!data)throw new Error('Aucun produit supprimé. Vérifiez la policy DELETE admin_manage_products et votre session administrateur.');
+   msg('adminError','Produit supprimé avec succès.');
+   if(editingProductId===id){editingProductId=null;el('productForm').reset();}
+   await loadDashboard();
+  }catch(err){
+   console.error('[Queen Store product delete]',err);
+   const message='Suppression impossible : '+(err?.message||'Erreur inconnue');
+   msg('adminError',message,true);window.alert(message);
+   deleteProduct.disabled=false;deleteProduct.textContent='Supprimer';
+  }
+  return;
+ }
+ const confirmOrder=e.target.closest('button[data-order-confirm]');
+ const deleteOrder=e.target.closest('button[data-order-delete]');
+ if(!confirmOrder&&!deleteOrder)return;
+ e.preventDefault();e.stopPropagation();
+ const button=confirmOrder||deleteOrder;
+ if(confirmOrder&&!window.confirm('Confirmer cette commande ?'))return;
+ if(deleteOrder&&!window.confirm('Supprimer définitivement cette commande et ses détails ? Cette action est irréversible.'))return;
+ button.disabled=true;
+ button.textContent=confirmOrder?'Confirmation…':'Suppression…';
+ try{
+  if(confirmOrder){
+   const {data,error}=await sb.from('orders').update({status:'confirmed'}).eq('id',confirmOrder.dataset.orderConfirm).select('id').maybeSingle();
+   if(error)throw error;
+   if(!data)throw new Error('Aucune commande modifiée. Vérifiez la policy UPDATE admin_manage_orders et votre session administrateur.');
+   msg('adminError','Commande confirmée.');
+  }else{
+   const {data,error}=await sb.from('orders').delete().eq('id',deleteOrder.dataset.orderDelete).select('id').maybeSingle();
+   if(error)throw error;
+   if(!data)throw new Error('Aucune commande supprimée. Vérifiez la policy DELETE admin_manage_orders et les relations avec order_items.');
+   msg('adminError','Commande supprimée.');
+  }
+  await loadDashboard();
+ }catch(err){
+  console.error('[Queen Store order action]',err);
+  const message='Action impossible : '+(err?.message||'Erreur inconnue');
+  msg('adminError',message,true);window.alert(message);
+  button.disabled=false;button.textContent=confirmOrder?'Confirmer':'Supprimer';
+ }
+});
+(async()=>{if(!sb){msg('loginMessage','SDK Supabase non chargé. Vérifiez Internet puis rechargez.',true);return}try{const {data,error}=await sb.auth.getSession();if(error)throw error;if(data.session)await showAdmin(data.session.user)}catch(err){console.error('[Queen Store Admin session]',err);msg('loginMessage','تعذّر التحقق من الجلسة: '+(err?.message||'خطأ غير معروف'),true)}})();
+</script><script src="../assets/i18n.js"></script></body></html>

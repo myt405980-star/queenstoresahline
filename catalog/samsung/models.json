@@ -1,0 +1,13 @@
+{
+  "brand": "Samsung",
+  "model_families": [
+    "Galaxy S",
+    "Galaxy S FE",
+    "Galaxy Z Fold",
+    "Galaxy Z Flip",
+    "Galaxy A",
+    "Galaxy M",
+    "Galaxy Note"
+  ],
+  "note": "Liste indicative des gammes. Ajouter les modèles exacts et les photos des appareils réellement proposés."
+}
